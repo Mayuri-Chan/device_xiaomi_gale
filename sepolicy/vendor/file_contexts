@@ -46,4 +46,5 @@
 
 # Display
 /vendor/bin/panelcolor_bin u:object_r:vendor_panelcolor_exec:s0
+/vendor/lib(64)?/libaal_sec\.so u:object_r:same_process_hal_file:s0
 /dev/miev u:object_r:vendor_miev_device:s0

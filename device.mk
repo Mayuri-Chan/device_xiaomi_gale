@@ -133,7 +133,8 @@ PRODUCT_PACKAGES += \
 
 # FM Radio
 PRODUCT_PACKAGES += \
-    FMRadio
+    FMTuner \
+    libmtkfmjni
 
 # Fingerprint
 PRODUCT_PACKAGES += \

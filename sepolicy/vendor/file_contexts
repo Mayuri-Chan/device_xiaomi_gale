@@ -22,6 +22,9 @@
 /mnt/vendor/persist/fpc(/.*)? u:object_r:vendor_fingerprint_data_file:s0
 /mnt/vendor/persist/goodix(/.*)? u:object_r:vendor_fingerprint_data_file:s0
 
+# Gatekeeper
+/(vendor|system/vendor)/bin/hw/android\.hardware\.gatekeeper-service\.beanpod u:object_r:hal_gatekeeper_default_exec:s0
+
 # NFC
 /vendor/bin/init\.nfc-select\.sh u:object_r:vendor_nfc_select_script:s0
 /vendor/bin/hw/android\.hardware\.nfc-service-tms u:object_r:hal_nfc_default_exec:s0

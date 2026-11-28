@@ -9,5 +9,6 @@ ro.sf.blurs_are_expensive=0
 ro.surface_flinger.supports_background_blur=1
 ro.surface_flinger.blur_scale=0.015
 
-# Halcyon Soc
+# Halcyon
+ro.halcyon.device.lowend=true
 ro.halcyon.soc.marketname=Mediatek Helio G85

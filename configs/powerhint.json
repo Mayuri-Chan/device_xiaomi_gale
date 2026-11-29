@@ -99,48 +99,13 @@
       "ResetOnInit": true
     },
     {
-      "Name": "CPULittleClusterDownRateLimitUs",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us",
+      "Name": "CPUSchedutilRateLimitUs",
+      "Path": "/sys/devices/system/cpu/cpufreq/schedutil/rate_limit_us",
       "Values": [
         "20000",
         "5000",
         "2000",
-        "500"
-      ],
-      "DefaultIndex": 0,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "CPUBigClusterDownRateLimitUs",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy6/schedutil/down_rate_limit_us",
-      "Values": [
-        "20000",
-        "5000",
-        "2000",
-        "500"
-      ],
-      "DefaultIndex": 0,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "CPULittleClusterUpRateLimitUs",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us",
-      "Values": [
-        "20000",
-        "5000",
-        "2000",
-        "500"
-      ],
-      "DefaultIndex": 3,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "CPUBigClusterUpRateLimitUs",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy6/schedutil/up_rate_limit_us",
-      "Values": [
-        "20000",
-        "5000",
-        "2000",
+        "1000",
         "500"
       ],
       "DefaultIndex": 3,
@@ -189,27 +154,19 @@
       "ResetOnInit": true
     },
     {
-      "Name": "DRAMOppMin",
-      "Path": "/proc/perfmgr/boost_ctrl/dram_ctrl/ddr",
+      "Name": "DRAMMinFreq",
+      "Path": "/sys/class/devfreq/mtk-dvfsrc-devfreq/min_freq",
       "Values": [
-        "1",
-        "-1"
+        "3600000000",
+        "2400000000",
+        "1534000000"
       ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "SchedBoost",
-      "Path": "/proc/perfmgr/boost_ctrl/eas_ctrl/sched_boost",
-      "Values": [
-        "0",
-        "1"
-      ],
-      "DefaultIndex": 1,
+      "DefaultIndex": 2,
       "ResetOnInit": true
     },
     {
       "Name": "UclampMin",
-      "Path": "/proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_uclamp_min",
+      "Path": "/dev/cpuctl/foreground/cpu.uclamp.min",
       "Values": [
         "100",
         "75",
@@ -217,11 +174,12 @@
         "25",
         "0"
       ],
+      "DefaultIndex": 4,
       "ResetOnInit": true
     },
     {
       "Name": "TAUclampMin",
-      "Path": "/proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_ta_uclamp_min",
+      "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
       "Values": [
         "100",
         "75",
@@ -229,6 +187,7 @@
         "25",
         "0"
       ],
+      "DefaultIndex": 4,
       "ResetOnInit": true
     },
     {
@@ -302,27 +261,9 @@
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "CPULittleClusterDownRateLimitUs",
+      "Node": "CPUSchedutilRateLimitUs",
       "Duration": 1000,
       "Value": "500"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "CPUBigClusterDownRateLimitUs",
-      "Duration": 1000,
-      "Value": "500"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "CPULittleClusterUpRateLimitUs",
-      "Duration": 1000,
-      "Value": "500"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "CPUBigClusterUpRateLimitUs",
-      "Duration": 1000,
-      "Value": "2000"
     },
     {
       "PowerHint": "INTERACTION",
@@ -338,9 +279,9 @@
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "DRAMOppMin",
+      "Node": "DRAMMinFreq",
       "Duration": 1500,
-      "Value": "1"
+      "Value": "2400000000"
     },
     {
       "PowerHint": "INTERACTION",
@@ -374,9 +315,9 @@
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "DRAMOppMin",
+      "Node": "DRAMMinFreq",
       "Duration": 5000,
-      "Value": "1"
+      "Value": "3600000000"
     },
     {
       "PowerHint": "LAUNCH",
@@ -434,13 +375,7 @@
     },
     {
       "PowerHint": "GAME",
-      "Node": "CPULittleClusterDownRateLimitUs",
-      "Duration": 0,
-      "Value": "20000"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "CPUBigClusterDownRateLimitUs",
+      "Node": "CPUSchedutilRateLimitUs",
       "Duration": 0,
       "Value": "20000"
     },
@@ -476,39 +411,15 @@
     },
     {
       "PowerHint": "DISPLAY_INACTIVE",
-      "Node": "CPULittleClusterUpRateLimitUs",
+      "Node": "CPUSchedutilRateLimitUs",
       "Duration": 0,
       "Value": "20000"
-    },
-    {
-      "PowerHint": "DISPLAY_INACTIVE",
-      "Node": "CPUBigClusterUpRateLimitUs",
-      "Duration": 0,
-      "Value": "20000"
-    },
-    {
-      "PowerHint": "DISPLAY_INACTIVE",
-      "Node": "CPULittleClusterDownRateLimitUs",
-      "Duration": 0,
-      "Value": "500"
-    },
-    {
-      "PowerHint": "DISPLAY_INACTIVE",
-      "Node": "CPUBigClusterDownRateLimitUs",
-      "Duration": 0,
-      "Value": "500"
     },
     {
       "PowerHint": "DISPLAY_INACTIVE",
       "Node": "RestrictedCpuset",
       "Duration": 0,
       "Value": "0-3"
-    },
-    {
-      "PowerHint": "DISPLAY_INACTIVE",
-      "Node": "SchedBoost",
-      "Duration": 0,
-      "Value": "0"
     },
     {
       "PowerHint": "DOUBLE_TAP_TO_WAKE",
